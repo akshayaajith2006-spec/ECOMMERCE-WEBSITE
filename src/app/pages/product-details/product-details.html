@@ -1,26 +1,45 @@
-<div class="container mt-5" *ngIf="product">
+<div class="container my-5" *ngIf="product">
 
-  <div class="row align-items-start">
+  <div class="row">
 
-    <div class="col-md-5">
+    <!-- Left Side Image -->
+    <div class="col-md-5 text-center">
       <img
         [src]="product.image"
-        class="img-fluid product-image"
-        [alt]="product.title">
+        class="img-fluid product-img"
+        alt="Product Image">
+
+      <div class="mt-4">
+        <button class="btn btn-warning btn-lg me-2">
+          🛒 Add to Cart
+        </button>
+
+        <button class="btn btn-danger btn-lg">
+          ⚡ Buy Now
+        </button>
+      </div>
     </div>
 
+    <!-- Right Side Details -->
     <div class="col-md-7">
 
       <h2>{{ product.title }}</h2>
 
-      <h3 class="text-success">
-        ₹{{ product.price }}
+      <p class="text-success fw-bold">
+        Special Price
+      </p>
+
+      <h3 class="text-danger">
+        ₹ {{ product.price * 85 | number:'1.0-0' }}
       </h3>
 
-      <p>
-        ⭐ {{ product?.rating?.rate }}/5
-        ({{ product?.rating?.count }} reviews)
+      <p class="badge bg-success">
+        ⭐ {{ product.rating.rate }}
       </p>
+
+      <span class="ms-2 text-muted">
+        {{ product.rating.count }} Ratings
+      </span>
 
       <hr>
 
@@ -30,13 +49,24 @@
         {{ product.description }}
       </p>
 
-      <button class="btn btn-primary me-2">
-        Buy Now
-      </button>
+      <hr>
 
-      <button class="btn btn-outline-secondary">
-        Add to Cart
-      </button>
+      <h5>Category</h5>
+
+      <p class="text-primary text-capitalize">
+        {{ product.category }}
+      </p>
+
+      <hr>
+
+      <h5>Available Offers</h5>
+
+      <ul>
+        <li>💳 10% Instant Discount on Credit Cards</li>
+        <li>🚚 Free Delivery</li>
+        <li>🔄 7 Days Replacement Policy</li>
+        <li>🏷️ Extra ₹100 Off on First Order</li>
+      </ul>
 
     </div>
 
